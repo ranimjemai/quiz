@@ -9,6 +9,7 @@ class QuizApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Quiz App',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(primarySwatch: Colors.blue),
       home: QuizPage(),
     );
@@ -26,25 +27,71 @@ class _QuizPageState extends State<QuizPage> {
   bool isQuizCompleted = false;
 
   final List<Map<String, Object>> questions = [
-  {
-    'question': 'Quel pays est le plus grand en superficie ?',
-    'answers': ['USA', 'Chine', 'Russie', 'Canada'],
-    'correctAnswer': 'Russie'
-  },
-  {
-    'question': 'Quel est le plus grand océan sur Terre ?',
-    'answers': ['Océan Atlantique', 'Océan Indien', 'Océan Arctique', 'Océan Pacifique'],
-    'correctAnswer': 'Océan Pacifique'
-  },
-  {
-    'question': 'Quel est le symbole chimique de l\'eau ?',
-    'answers': ['O2', 'H2O', 'CO2', 'N2'],
-    'correctAnswer': 'H2O'
-  }
+    {
+      'question': 'Quelle est la planète la plus proche du Soleil ?',
+      'answers': ['Venus', 'Terre', 'Mercure', 'Mars'],
+      'correctAnswer': 'Mercure'
+    },
+    {
+      'question': 'Combien de continents y a-t-il sur Terre ?',
+      'answers': ['5', '6', '7', '8'],
+      'correctAnswer': '7'
+    },
+    {
+      'question': 'Quel est le plus grand animal du monde ?',
+      'answers': ['Éléphant', 'Requin blanc', 'Baleine bleue', 'Girafe'],
+      'correctAnswer': 'Baleine bleue'
+    },
+    {
+      'question': 'Quelle est la capitale de l’Italie ?',
+      'answers': ['Madrid', 'Rome', 'Paris', 'Athènes'],
+      'correctAnswer': 'Rome'
+    },
+    {
+      'question': 'Qui a peint la Joconde ?',
+      'answers': ['Van Gogh', 'Leonard de Vinci', 'Picasso', 'Monet'],
+      'correctAnswer': 'Leonard de Vinci'
+    },
+    {
+      'question': 'Quel est le plus grand océan du monde ?',
+      'answers': [
+        'Océan Atlantique',
+        'Océan Indien',
+        'Océan Arctique',
+        'Océan Pacifique'
+      ],
+      'correctAnswer': 'Océan Pacifique'
+    },
+    {
+      'question': 'Qui a découvert la gravité ?',
+      'answers': [
+        'Albert Einstein',
+        'Isaac Newton',
+        'Galilée',
+        'Charles Darwin'
+      ],
+      'correctAnswer': 'Isaac Newton'
+    },
+    {
+      'question': 'Combien de joueurs dans une équipe de football ?',
+      'answers': ['9', '10', '11', '12'],
+      'correctAnswer': '11'
+    },
+    {
+      'question': 'Quelle est la langue la plus parlée au monde ?',
+      'answers': ['Anglais', 'Français', 'Chinois mandarin', 'Espagnol'],
+      'correctAnswer': 'Chinois mandarin'
+    },
+    {
+      'question': 'Quel est le plus grand désert du monde ?',
+      'answers': ['Sahara', 'Gobi', 'Kalahari', 'Antarctique'],
+      'correctAnswer': 'Antarctique'
+    },
   ];
 
   void validateAnswer(String selectedAnswer) {
-    String correctAnswer = questions[currentQuestionIndex]['correctAnswer'] as String;
+    String correctAnswer =
+        questions[currentQuestionIndex]['correctAnswer'] as String;
 
     if (selectedAnswer == correctAnswer) {
       setState(() {
@@ -60,7 +107,6 @@ class _QuizPageState extends State<QuizPage> {
       setState(() {
         isQuizCompleted = true;
       });
-      
     }
   }
 
@@ -77,6 +123,7 @@ class _QuizPageState extends State<QuizPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Quiz App'),
+        centerTitle: true,
       ),
       body: isQuizCompleted
           ? Center(
@@ -84,31 +131,44 @@ class _QuizPageState extends State<QuizPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Your Score: $score/${questions.length}',
+                    'Votre Score : $score / ${questions.length}',
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 20),
                   ElevatedButton(
                     onPressed: resetQuiz,
-                    child: Text('Restart Quiz'),
-                  )
+                    child: Text('Recommencer le quiz'),
+                  ),
                 ],
               ),
             )
           : Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                Text(
+                  'Question ${currentQuestionIndex + 1}/${questions.length}',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                ),
                 Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Text(
                     questions[currentQuestionIndex]['question'] as String,
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                   ),
                 ),
-                ...(questions[currentQuestionIndex]['answers'] as List<String>).map((answer) {
-                  return ElevatedButton(
-                    onPressed: () => validateAnswer(answer),
-                    child: Text(answer),
+                ...(questions[currentQuestionIndex]['answers'] as List<String>)
+                    .map((answer) {
+                  return Padding(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+                    child: ElevatedButton(
+                      onPressed: () => validateAnswer(answer),
+                      child: Text(answer),
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: Size(double.infinity, 50),
+                      ),
+                    ),
                   );
                 }).toList(),
               ],
